@@ -1,0 +1,3 @@
+# build output (TDCPC.exe in the repo root is the release build)
+src/*.exe
+*.tmp
