@@ -2,3 +2,7 @@
 *.png binary
 *.ico binary
 *.TXT text eol=crlf
+*.sh text eol=lf
+linux/tdcpc text eol=lf
+linux/*.desktop text eol=lf
+linux/*.TXT text eol=lf

@@ -28,7 +28,7 @@ namespace Tdcpc
             quickTab = new TabPage("Quick Settings") { Padding = new Padding(6), UseVisualStyleBackColor = true, AutoScroll = true };
             var g = Ui.Grid(4);
             var intro = Ui.Note("Common ATAK settings. Anything left at \"" + NotSet + "\" stays as it is on the device. " +
-                                "Lock = greyed out on the device; Hide = removed from its settings menu. " +
+                                "Lock = grayed out on the device; Hide = removed from its settings menu. " +
                                 "These are ATAK settings: WinTAK and iTAK use the server and certificates but ignore most of them. " +
                                 "For a different callsign/team/role per person, use the Batch tab.");
             g.Controls.Add(intro, 0, 0);
@@ -136,7 +136,7 @@ namespace Tdcpc
         readonly Label edKey = new Label { AutoSize = true, ForeColor = Color.DimGray, Margin = new Padding(3, 6, 3, 3) };
         readonly ComboBox edCombo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 260 };
         readonly TextBox edText = new TextBox { Width = 260 };
-        readonly CheckBox edLock = new CheckBox { Text = "Lock (grey out)", AutoSize = true, Margin = new Padding(12, 5, 3, 3) };
+        readonly CheckBox edLock = new CheckBox { Text = "Lock (gray out)", AutoSize = true, Margin = new Padding(12, 5, 3, 3) };
         readonly CheckBox edHide = new CheckBox { Text = "Hide from menu", AutoSize = true, Margin = new Padding(6, 5, 3, 3) };
         readonly Label edNote = new Label { AutoSize = true, ForeColor = Color.DimGray, Margin = new Padding(3, 6, 3, 3) };
         readonly TextBox customKey = new TextBox { Width = 200 };

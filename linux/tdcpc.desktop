@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=TDCPC
+GenericName=TAK Data Connection Package Creator
+Comment=Build TAK data packages: server connections, certificates, ATAK settings, maps and files
+Exec=tdcpc
+Icon=tdcpc
+Terminal=false
+Categories=Network;Utility;
+Keywords=TAK;ATAK;WinTAK;iTAK;data package;certificate;

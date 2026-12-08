@@ -74,7 +74,7 @@ namespace Tdcpc
             batchGrid.CellContentClick += (s, e) =>
             {
                 if (e.ColumnIndex != ColBrowse || e.RowIndex < 0) return;
-                using (var d = new OpenFileDialog { Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx", Title = "Client certificate for this person" })
+                using (var d = new OpenFileDialog { Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx;*.P12;*.PFX", Title = "Client certificate for this person" })
                 {
                     if (d.ShowDialog(this) != DialogResult.OK) return;
                     batchGrid.EndEdit();
@@ -145,7 +145,7 @@ namespace Tdcpc
 
         void BatchAddCerts()
         {
-            using (var d = new OpenFileDialog { Multiselect = true, Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx", Title = "Pick the client certificates (one per person)" })
+            using (var d = new OpenFileDialog { Multiselect = true, Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx;*.P12;*.PFX", Title = "Pick the client certificates (one per person)" })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 SaveBatch();
@@ -245,7 +245,7 @@ namespace Tdcpc
             var close = new Button { Text = "Close", DialogResult = DialogResult.OK, Width = 90 };
             bar.Controls.Add(close);
             if (!string.IsNullOrEmpty(folder))
-                bar.Controls.Add(Ui.Button("Open folder", (s, e) => { try { System.Diagnostics.Process.Start("explorer.exe", "\"" + folder + "\""); } catch { } }, 110));
+                bar.Controls.Add(Ui.Button("Open folder", (s, e) => Ui.OpenFolder(folder, null), 110));
             Controls.Add(box);
             Controls.Add(bar);
             AcceptButton = close;

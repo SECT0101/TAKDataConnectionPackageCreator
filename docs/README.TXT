@@ -1,4 +1,4 @@
-TDCPC - TAK Data Connection Package Creator 2.0.0
+TDCPC - TAK Data Connection Package Creator 2.0.1
 =================================================
 
 Builds TAK data packages: server connections with their certificates,
@@ -16,7 +16,7 @@ QUICK START
    for its user name and password when it connects.
 2. Optional: Files tab for maps (KML/KMZ, GeoTIFF, MBTiles) and other files;
    Quick Settings / All Settings for callsign, team, role, units and any
-   ATAK setting. Lock = greyed out on the device, Hide = removed from its menu.
+   ATAK setting. Lock = grayed out on the device, Hide = removed from its menu.
 3. Click Build Package... and save the .zip.
 4. Import it: ATAK Import Manager, WinTAK Data Package Manager, or open the
    file in iTAK.
@@ -35,6 +35,7 @@ IMPORTANT
 A TAK data package stores the certificate passwords in plain text, like
 every TAK connection package. Treat the .zip like a key.
 
-Copyright (c) 2026 SECT0101. MIT License (see LICENSE.TXT).
+Copyright (c) 2026 SECT0101. GNU GPL-3.0-or-later (see LICENSE.TXT).
 QR encoder: Project Nayuki QR Code generator (MIT).
+ATAK settings list from the ATAK-CIV source (GPL-3.0).
 Not affiliated with or endorsed by the TAK Product Center.

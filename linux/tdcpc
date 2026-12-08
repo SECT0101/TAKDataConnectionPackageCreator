@@ -1,0 +1,13 @@
+#!/bin/sh
+# TDCPC launcher for Linux: runs TDCPC.exe with Mono.
+for dir in /usr/lib/tdcpc /usr/local/lib/tdcpc "$(dirname "$(readlink -f "$0")")"; do
+    if [ -f "$dir/TDCPC.exe" ]; then
+        if ! command -v mono >/dev/null 2>&1; then
+            echo "TDCPC needs Mono. Run the install.sh that came with TDCPC, or install Mono with your package manager." >&2
+            exit 1
+        fi
+        exec mono "$dir/TDCPC.exe" "$@"
+    fi
+done
+echo "TDCPC.exe not found. Reinstall TDCPC." >&2
+exit 1

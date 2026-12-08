@@ -15,10 +15,10 @@ namespace Tdcpc
         readonly ComboBox svProto = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
         readonly RadioButton svAuthCert = new RadioButton { Text = "Client certificate (.p12 for this user)", AutoSize = true };
         readonly RadioButton svAuthEnroll = new RadioButton { Text = "Certificate enrollment (user name + password)", AutoSize = true };
-        readonly FileBox svCa = new FileBox { Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx|All files (*.*)|*.*", Title = "Choose the CA trust store (.p12)" };
+        readonly FileBox svCa = new FileBox { Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx;*.P12;*.PFX|All files (*.*)|*.*", Title = "Choose the CA trust store (.p12)" };
         readonly PasswordBox svCaPw = new PasswordBox();
         readonly Label svCaStatus = new Label { AutoSize = true, Margin = new Padding(3, 2, 3, 6) };
-        readonly FileBox svClient = new FileBox { Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx|All files (*.*)|*.*", Title = "Choose the client certificate (.p12)" };
+        readonly FileBox svClient = new FileBox { Filter = "Certificates (*.p12;*.pfx)|*.p12;*.pfx;*.P12;*.PFX|All files (*.*)|*.*", Title = "Choose the client certificate (.p12)" };
         readonly PasswordBox svClientPw = new PasswordBox();
         readonly Label svClientStatus = new Label { AutoSize = true, Margin = new Padding(3, 2, 3, 6) };
         readonly TextBox svUser = new TextBox { Width = 200 };

@@ -2,6 +2,20 @@
 
 TDCPC versions. Newest first.
 
+## 2.0.1
+Linux support. The same program now runs on Linux with Mono.
+
+License: now GNU GPL-3.0-or-later, because the ATAK settings list comes from the ATAK-CIV source, which is GPL-3.0.
+
+New:
+- Linux: a .deb for Ubuntu, Debian and Raspberry Pi OS (apt installs Mono with it), and a zip with install.sh/uninstall.sh that also covers Rocky, Alma, RHEL (Mono from EPEL) and Fedora; menu entry and icon
+- "Open folder" works on Linux (opens the desktop's file manager)
+
+Fixes:
+- Certificate file pickers also show .P12 / .PFX files with upper-case names
+- The monospace text (preview, header) falls back to DejaVu Sans Mono or Liberation Mono where Consolas is missing
+- The window icon is built into the program, so it shows on Linux too
+
 ## 2.0.0
 First release under the TDCPC name: a rework of an older, unnamed Mission Package Creator.
 

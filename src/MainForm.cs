@@ -32,7 +32,7 @@ namespace Tdcpc
             Size = new Size(1000, 760);
             MinimumSize = new Size(880, 620);
             StartPosition = FormStartPosition.CenterScreen;
-            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+            Icon = Ui.AppIcon;
 
             BuildMenu();
             var header = BuildHeader();
@@ -329,7 +329,7 @@ namespace Tdcpc
 
         static void ShowInFolder(string path)
         {
-            try { Process.Start("explorer.exe", "/select,\"" + path + "\""); } catch { }
+            Ui.OpenFolder(Path.GetDirectoryName(path), path);
         }
 
         /// <summary>Push any half-typed edits (text boxes) into cfg before building or previewing.</summary>
@@ -345,7 +345,7 @@ namespace Tdcpc
             Ui.Info(this,
                 "1. Servers: add each TAK Server. Pick the CA trust store, then either the user's client certificate or enrollment (user name + password, typed on the device or here).\r\n\r\n" +
                 "2. Files (optional): add maps (KML/KMZ, GeoTIFF, MBTiles), overlays, icon sets or anything else to send.\r\n\r\n" +
-                "3. Quick Settings / All Settings (optional): set callsign, team, role, units and any ATAK setting. Lock greys a setting out on the device; Hide removes it from the menu.\r\n\r\n" +
+                "3. Quick Settings / All Settings (optional): set callsign, team, role, units and any ATAK setting. Lock grays a setting out on the device; Hide removes it from the menu.\r\n\r\n" +
                 "4. Build Package: saves one .zip. Import it on the device (ATAK: Import Manager > Local SD; WinTAK: Data Package Manager; iTAK: open the file in iTAK).\r\n\r\n" +
                 "Batch: one package per person, each with their own certificate, callsign, team and role.\r\n" +
                 "QR Code: lets iTAK or ATAK add a server by scanning.\r\n" +

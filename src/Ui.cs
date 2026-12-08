@@ -26,11 +26,64 @@ namespace Tdcpc
             {
                 if (mono == null)
                 {
-                    mono = new Font("Consolas", 9f);
-                    if (mono.Name != "Consolas") mono = new Font("Courier New", 9f);
+                    foreach (string name in new[] { "Consolas", "DejaVu Sans Mono", "Liberation Mono", "Courier New" })
+                    {
+                        var f = new Font(name, 9f);
+                        if (f.Name == name) { mono = f; break; }
+                        f.Dispose();
+                    }
+                    if (mono == null) mono = new Font(FontFamily.GenericMonospace, 9f);
                 }
                 return mono;
             }
+        }
+
+        public static bool IsWindows
+        {
+            get
+            {
+                var p = Environment.OSVersion.Platform;
+                return p != PlatformID.Unix && p != PlatformID.MacOSX;
+            }
+        }
+
+        static Icon appIcon;
+        /// <summary>The TDCPC icon, from the exe on Windows or the embedded .ico elsewhere.</summary>
+        public static Icon AppIcon
+        {
+            get
+            {
+                if (appIcon != null) return appIcon;
+                try
+                {
+                    Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("TDCPC.ico");
+                    if (s != null) appIcon = new Icon(s);
+                }
+                catch { }
+                if (appIcon == null)
+                    try { appIcon = Icon.ExtractAssociatedIcon(System.Windows.Forms.Application.ExecutablePath); } catch { }
+                return appIcon;
+            }
+        }
+
+        /// <summary>Opens a folder in the file manager (Explorer on Windows, the desktop's default on Linux).</summary>
+        public static void OpenFolder(string folder, string selectFile)
+        {
+            try
+            {
+                if (IsWindows)
+                {
+                    if (selectFile != null) System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + selectFile + "\"");
+                    else System.Diagnostics.Process.Start("explorer.exe", "\"" + folder + "\"");
+                }
+                else
+                {
+                    var psi = new System.Diagnostics.ProcessStartInfo("xdg-open") { UseShellExecute = false };
+                    psi.Arguments = "\"" + folder.Replace("\"", "\\\"") + "\"";
+                    System.Diagnostics.Process.Start(psi);
+                }
+            }
+            catch { }
         }
 
         public static Image Resource(string name)

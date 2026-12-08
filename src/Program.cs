@@ -7,17 +7,17 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("Builds TAK data packages: server connections, certificates, settings, maps and files.")]
 [assembly: AssemblyProduct("TAK Data Connection Package Creator")]
 [assembly: AssemblyCompany("SECT0101")]
-[assembly: AssemblyCopyright("Copyright (c) 2026 SECT0101. MIT License.")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
-[assembly: AssemblyInformationalVersion("2.0.0")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 SECT0101. GNU GPL-3.0-or-later.")]
+[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
+[assembly: AssemblyInformationalVersion("2.0.1")]
 [assembly: ComVisible(false)]
 
 namespace Tdcpc
 {
     static class Program
     {
-        public const string Version = "2.0.0";
+        public const string Version = "2.0.1";
         public const string AppName = "TAK Data Connection Package Creator";
 
         [STAThread]

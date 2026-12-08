@@ -35,8 +35,8 @@ namespace Tdcpc
             add("> v" + Program.Version + "_", 10f, FontStyle.Regular, Ui.Tan);
             y += 6;
             add("Builds TAK data packages: server connections, certificates, ATAK settings, maps and files, for ATAK, WinTAK and iTAK.", 8.5f, FontStyle.Regular, Ui.TanLight);
-            add("Copyright (c) 2026 SECT0101. MIT License.", 8.5f, FontStyle.Regular, Ui.TanLight);
-            add("QR encoder: Project Nayuki QR Code generator (MIT). ATAK settings list from the ATAK-CIV source.", 8f, FontStyle.Regular, Ui.Tan);
+            add("Copyright (c) 2026 SECT0101. GNU GPL-3.0-or-later.", 8.5f, FontStyle.Regular, Ui.TanLight);
+            add("QR encoder: Project Nayuki QR Code generator (MIT). ATAK settings list from the ATAK-CIV source (GPL-3.0).", 8f, FontStyle.Regular, Ui.Tan);
             add("Not affiliated with or endorsed by the TAK Product Center.", 8f, FontStyle.Regular, Ui.Tan);
 
             var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, Size = new Size(90, 30), Location = new Point(ClientSize.Width - 106, ClientSize.Height - 44), UseVisualStyleBackColor = true, BackColor = SystemColors.Control };
